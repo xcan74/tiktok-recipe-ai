@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Uploads (temporäre Videos)
+uploads/*
+!uploads/.gitkeep
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+package-lock.json
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/

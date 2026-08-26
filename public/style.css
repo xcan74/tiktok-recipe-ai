@@ -1,0 +1,1659 @@
+/* ==========================================================================
+   RezeptFaden - Digital Editorial / Newspaper UI Stylesheet
+   Inspired by Classic Print & Modern Digital Broadsheets (NYT, FT, WSJ)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables & Reset
+   -------------------------------------------------------------------------- */
+:root {
+  /* Editorial Color Palette */
+  --bg-paper: #f7f6f2;
+  --bg-paper-pure: #ffffff;
+  --bg-paper-tint: #f0eee6;
+  --text-ink: #111111;
+  --text-ink-muted: #555555;
+  --text-ink-subtle: #777777;
+  
+  /* Print Accent Color */
+  --accent-red: #cc3333;
+  --accent-red-hover: #b02525;
+  --accent-red-light: rgba(204, 51, 51, 0.08);
+
+  /* Hard Borders */
+  --border-ink: #111111;
+  --border-subtle: #d0cec5;
+  --border-fine: #e2e0d8;
+
+  /* Typography Stacks */
+  --font-headline: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --max-width: 1200px;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important; /* STRICT NO-ROUNDED CORNERS */
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-paper);
+  color: var(--text-ink);
+}
+
+/* --------------------------------------------------------------------------
+   2. Dot-Grid Subtle Background Pattern
+   -------------------------------------------------------------------------- */
+.dot-grid-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(#d8d5cb 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.65;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Utility Classes
+   -------------------------------------------------------------------------- */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.sans-upper {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.red-square {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-red);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 0.5rem;
+}
+
+/* Editorial Drop Cap */
+.editorial-text::first-letter {
+  float: left;
+  font-family: var(--font-headline);
+  font-size: 3.8rem;
+  line-height: 0.75;
+  padding-top: 4px;
+  padding-right: 10px;
+  padding-bottom: 2px;
+  color: var(--accent-red);
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------------------------
+   4. Newspaper Masthead
+   -------------------------------------------------------------------------- */
+.masthead {
+  position: relative;
+  z-index: 10;
+  background-color: var(--bg-paper);
+  border-bottom: 3px double var(--border-ink);
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+}
+
+.masthead-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.masthead-meta-left {
+  text-align: left;
+}
+
+.masthead-date {
+  font-size: 0.8rem;
+  color: var(--text-ink-muted);
+  text-transform: uppercase;
+}
+
+.masthead-center {
+  text-align: center;
+}
+
+.masthead-rule {
+  height: 1px;
+  background-color: var(--border-ink);
+  margin: 0.4rem 0;
+  width: 100%;
+}
+
+.masthead-title {
+  font-family: var(--font-headline);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: none;
+  color: var(--text-ink);
+}
+
+.masthead-title .accent {
+  color: var(--accent-red);
+  font-style: italic;
+}
+
+.masthead-subtitle {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-ink-subtle);
+  margin-top: 0.2rem;
+}
+
+.masthead-meta-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  border: 1px solid var(--border-ink);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  transition: none; /* Hard instant hover */
+}
+
+.btn-settings:hover {
+  background-color: var(--text-ink);
+  color: var(--bg-paper);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+}
+
+.dot-active {
+  background-color: var(--accent-red);
+}
+
+.dot-inactive {
+  background-color: var(--border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   5. Section Navigation Bar
+   -------------------------------------------------------------------------- */
+.section-nav {
+  position: relative;
+  z-index: 10;
+  background-color: var(--bg-paper-pure);
+  border-bottom: 1px solid var(--border-ink);
+  padding: 0.5rem 1.5rem;
+}
+
+.section-nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-item {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-ink);
+}
+
+.nav-dot {
+  color: var(--accent-red);
+  font-size: 0.55rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Main Layout Grid
+   -------------------------------------------------------------------------- */
+.newspaper-main {
+  position: relative;
+  z-index: 10;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Lede / Hero Section (Asymmetric Broadheet Grid)
+   -------------------------------------------------------------------------- */
+.lede-section {
+  border-bottom: 1px solid var(--border-ink);
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.lede-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+}
+
+.lede-headline-col {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--border-ink);
+}
+
+.lede-title {
+  font-family: var(--font-headline);
+  font-size: 2.8rem;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  color: var(--text-ink);
+}
+
+.lede-title em {
+  font-style: italic;
+  color: var(--accent-red);
+}
+
+.lede-body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-ink);
+}
+
+.lede-sidebar {
+  padding: 2rem 1.5rem;
+  background-color: var(--bg-paper-tint);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sidebar-title {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-ink);
+  color: var(--text-ink);
+}
+
+.sidebar-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sidebar-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dotted var(--border-subtle);
+}
+
+.sidebar-step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-num {
+  font-weight: 700;
+  color: var(--accent-red);
+  font-size: 0.95rem;
+}
+
+.step-desc {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-ink);
+}
+
+/* --------------------------------------------------------------------------
+   8. Buttons & Input Components (Strict Hard Rectangles)
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+  border: 1px solid var(--text-ink);
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: none; /* Hard instant color inversion */
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #ffffff;
+}
+
+.btn-primary:disabled {
+  background-color: var(--border-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-ink-subtle);
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--text-ink);
+  border: 1px solid var(--border-ink);
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: none;
+}
+
+.btn-ghost:hover {
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+}
+
+.btn-ghost.btn-sm {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-ink);
+  outline: none;
+}
+
+.text-input:focus {
+  border: 2px solid var(--accent-red);
+  padding: calc(0.85rem - 1px) calc(1rem - 1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Input Section & Tabs
+   -------------------------------------------------------------------------- */
+.input-section {
+  margin-bottom: 3rem;
+}
+
+.input-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-headline {
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: var(--text-ink);
+}
+
+.headline-rule {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-ink);
+}
+
+.input-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+}
+
+.input-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.9rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-ink-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: none;
+}
+
+.tab-btn:last-child {
+  border-right: none;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-paper-pure);
+  color: var(--text-ink);
+  border-bottom: 2px solid var(--accent-red);
+  margin-bottom: -1px;
+}
+
+.tab-panel {
+  display: none;
+  padding: 2rem;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.url-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.url-input-wrapper input {
+  flex: 1;
+}
+
+.input-hint {
+  font-size: 0.78rem;
+  color: var(--text-ink-subtle);
+}
+
+/* Drop Zone (Video Upload) */
+.drop-zone {
+  border: 2px dashed var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: none;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  background-color: var(--bg-paper-pure);
+  border-color: var(--accent-red);
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+.drop-icon {
+  font-size: 1.6rem;
+  color: var(--accent-red);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.drop-title {
+  font-family: var(--font-headline);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  color: var(--text-ink);
+}
+
+.drop-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-ink-muted);
+}
+
+.selected-file-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.4rem 0.8rem;
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  color: var(--accent-red);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.upload-extra-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Presets Grid ("Market Watch" Table Look)
+   -------------------------------------------------------------------------- */
+.presets-section {
+  margin-top: 2rem;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 1.5rem;
+}
+
+.presets-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-ink);
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-ink);
+}
+
+.preset-card {
+  border-right: 1px solid var(--border-ink);
+  padding: 1rem;
+  background-color: var(--bg-paper-pure);
+  cursor: pointer;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  transition: none;
+}
+
+.preset-card:last-child {
+  border-right: none;
+}
+
+.preset-card:hover {
+  background-color: var(--bg-paper-tint);
+}
+
+.preset-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid var(--border-ink);
+  flex-shrink: 0;
+}
+
+.preset-info {
+  overflow: hidden;
+}
+
+.preset-title {
+  font-family: var(--font-headline);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-ink);
+  margin-bottom: 0.3rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.preset-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-ink-muted);
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Loading / Scanning State
+   -------------------------------------------------------------------------- */
+.loading-section {
+  border: 2px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 3rem 2rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.scanner-animation {
+  margin-bottom: 1rem;
+}
+
+.scanner-icon {
+  font-size: 2.5rem;
+  color: var(--accent-red);
+  display: inline-block;
+  animation: pulseScan 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseScan {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+.loading-title {
+  font-family: var(--font-headline);
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.loading-subtitle {
+  color: var(--text-ink-muted);
+  margin-bottom: 2rem;
+}
+
+.loading-steps-list {
+  max-width: 500px;
+  margin: 0 auto;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  text-align: left;
+}
+
+.loading-step-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-fine);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-ink-subtle);
+}
+
+.loading-step-item:last-child {
+  border-bottom: none;
+}
+
+.loading-step-item.step-active {
+  color: var(--text-ink);
+  font-weight: bold;
+  background-color: var(--bg-paper-pure);
+}
+
+.loading-step-item.step-active .step-status-icon {
+  color: var(--accent-red);
+  font-weight: 900;
+}
+
+.loading-step-item.step-done {
+  color: var(--text-ink-muted);
+  text-decoration: line-through;
+}
+
+/* --------------------------------------------------------------------------
+   12. Recipe Output View (Editorial Layout)
+   -------------------------------------------------------------------------- */
+.recipe-section {
+  margin-top: 2rem;
+}
+
+.recipe-masthead {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.recipe-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-fine);
+}
+
+.recipe-creator-badge, .recipe-difficulty-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+}
+
+.recipe-tags-list {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.recipe-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-ink-muted);
+  padding: 0.2rem 0.5rem;
+  border: 1px dotted var(--border-subtle);
+}
+
+.recipe-main-title {
+  font-family: var(--font-headline);
+  font-size: 3.2rem;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--text-ink);
+}
+
+.recipe-main-desc {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-ink);
+  margin-bottom: 2rem;
+}
+
+.recipe-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  margin-bottom: 2rem;
+}
+
+.stat-item {
+  padding: 1rem;
+  border-right: 1px solid var(--border-ink);
+  text-align: center;
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-ink-muted);
+  margin-bottom: 0.3rem;
+}
+
+.stat-value {
+  font-family: var(--font-headline);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.recipe-action-bar {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* AI Highlights Callout */
+.highlights-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.highlights-card .card-title {
+  margin-bottom: 0.8rem;
+}
+
+.highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.highlights-list li {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.highlights-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-red);
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   13. Recipe Grid Layout (Ingredients | Steps)
+   -------------------------------------------------------------------------- */
+.recipe-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Left Column: Ingredients */
+.ingredients-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 1.8rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ingredients-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--border-ink);
+  padding-bottom: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text-ink);
+}
+
+.section-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-ink-muted);
+}
+
+.servings-scaler {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-ink);
+}
+
+.btn-scaler {
+  background: transparent;
+  border: none;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.btn-scaler:hover {
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+}
+
+.servings-count {
+  padding: 0.3rem 0.6rem;
+  font-weight: 700;
+  border-left: 1px solid var(--border-ink);
+  border-right: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+}
+
+.ingredients-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ing-category-header {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px dotted var(--border-subtle);
+}
+
+.ing-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-fine);
+  cursor: pointer;
+  transition: none;
+}
+
+.ing-item:last-child {
+  border-bottom: none;
+}
+
+.ing-checkbox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  flex-shrink: 0;
+}
+
+.ing-item.checked .ing-checkbox {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  position: relative;
+}
+
+.ing-item.checked .ing-checkbox::after {
+  content: "✓";
+  color: #fff;
+  font-size: 10px;
+  position: absolute;
+  top: -2px;
+  left: 2px;
+}
+
+.ing-item.checked .ing-details {
+  text-decoration: line-through;
+  opacity: 0.4;
+}
+
+.ing-details {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.ing-amount {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.ing-note {
+  font-size: 0.82rem;
+  color: var(--text-ink-muted);
+  font-style: italic;
+  margin-left: 0.3rem;
+}
+
+/* Nutrition Box */
+.nutrition-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  padding: 1.2rem;
+}
+
+.card-title-sm {
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: var(--text-ink);
+}
+
+.nutrition-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.nutri-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.4rem 0.6rem;
+  background-color: var(--bg-paper-pure);
+  border: 1px solid var(--border-ink);
+  text-align: center;
+}
+
+/* Right Column: Chronological Steps */
+.steps-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--border-ink);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.step-count-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+.steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.step-item-card {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-fine);
+}
+
+.step-item-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-number-col {
+  text-align: center;
+}
+
+.step-circle {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-ink);
+}
+
+.step-top {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.step-category-pill {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+}
+
+.step-time-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-ink-muted);
+}
+
+.step-title-text {
+  font-family: var(--font-headline);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+  color: var(--text-ink);
+}
+
+.step-instruction-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-ink);
+  margin-bottom: 1rem;
+}
+
+.step-sub-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step-cue-item {
+  border-left: 3px solid var(--border-ink);
+  padding: 0.5rem 0.8rem;
+  background-color: var(--bg-paper-tint);
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+}
+
+.cue-visual {
+  border-left-color: var(--accent-red);
+}
+
+.cue-tip {
+  border-left-color: var(--text-ink);
+}
+
+/* Alternatives & Pitfalls Cards */
+.alternatives-card, .pitfalls-card {
+  border: 1px solid var(--border-ink);
+  background-color: var(--bg-paper-pure);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.alternatives-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.alt-card {
+  border: 1px solid var(--border-ink);
+  padding: 1rem;
+  background-color: var(--bg-paper-tint);
+}
+
+.alt-card-header {
+  border-bottom: 1px solid var(--border-ink);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.alt-card-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+.alt-card-desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-ink);
+}
+
+.pitfalls-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.pitfalls-list li {
+  border-left: 3px solid var(--accent-red);
+  padding: 0.6rem 1rem;
+  background-color: var(--bg-paper-tint);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   14. Fullscreen Cooking Mode (Clean High-Contrast Newspaper View)
+   -------------------------------------------------------------------------- */
+.cook-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-paper);
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cook-mode-container {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--bg-paper-pure);
+  border: 2px solid var(--border-ink);
+  padding: 2.5rem;
+}
+
+.cook-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--border-ink);
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cook-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.cook-recipe-title {
+  font-family: var(--font-headline);
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.cook-progress-wrapper {
+  height: 6px;
+  background-color: var(--border-fine);
+  border: 1px solid var(--border-ink);
+  margin-bottom: 0.5rem;
+}
+
+.cook-progress-bar {
+  height: 100%;
+  background-color: var(--accent-red);
+  width: 0%;
+  transition: width 0.2s linear;
+}
+
+.cook-step-indicator {
+  font-size: 0.8rem;
+  color: var(--text-ink-muted);
+  text-align: right;
+  margin-bottom: 2rem;
+}
+
+.cook-step-body {
+  margin-bottom: 2.5rem;
+}
+
+.cook-step-category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.cook-step-title {
+  font-family: var(--font-headline);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.cook-instruction-box {
+  border: 1px solid var(--border-ink);
+  padding: 1.5rem;
+  background-color: var(--bg-paper-tint);
+  margin-bottom: 1.5rem;
+}
+
+.cook-instruction-text {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.cook-cues-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cue-card {
+  border: 1px solid var(--border-ink);
+  padding: 1rem;
+  background-color: var(--bg-paper-pure);
+}
+
+.cue-card.cue-visual {
+  border-top: 3px solid var(--accent-red);
+}
+
+.cue-card.cue-tip {
+  border-top: 3px solid var(--text-ink);
+}
+
+.cue-icon {
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--text-ink-muted);
+}
+
+.cue-text {
+  font-size: 0.95rem;
+}
+
+/* Cook Timer Widget */
+.cook-timer-widget {
+  border: 2px solid var(--border-ink);
+  background-color: var(--bg-paper-tint);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.timer-digits {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+.timer-sub {
+  font-size: 0.75rem;
+  color: var(--text-ink-muted);
+  display: block;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.cook-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid var(--border-ink);
+  padding-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   15. Settings Modal (Newspaper Boxout Dialog)
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(17, 17, 17, 0.6);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--bg-paper-pure);
+  border: 2px solid var(--border-ink);
+  padding: 2rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--border-ink);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-title {
+  font-family: var(--font-headline);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.btn-close-modal {
+  background: none;
+  border: 1px solid var(--border-ink);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.key-input-wrapper {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.form-help {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-ink-muted);
+  margin-top: 0.4rem;
+}
+
+.form-help a {
+  color: var(--accent-red);
+  text-decoration: underline;
+}
+
+.key-result-msg {
+  padding: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  border: 1px solid var(--border-ink);
+  margin-top: 1rem;
+}
+
+.key-result-msg.success {
+  background-color: #e8f5e9;
+  border-color: #2e7d32;
+  color: #1b5e20;
+}
+
+.key-result-msg.error {
+  background-color: #ffebee;
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  border-top: 1px solid var(--border-ink);
+  padding-top: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   16. Toast Notification
+   -------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--text-ink);
+  color: var(--bg-paper-pure);
+  border: 1px solid var(--border-ink);
+  padding: 0.8rem 1.4rem;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+.toast-icon {
+  color: var(--accent-red);
+  font-weight: bold;
+}
+
+/* --------------------------------------------------------------------------
+   17. Footer & Visibility Utilities
+   -------------------------------------------------------------------------- */
+.app-footer {
+  margin-top: 4rem;
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.footer-rule {
+  height: 1px;
+  background-color: var(--border-ink);
+  margin-bottom: 1.5rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .masthead-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .masthead-meta-left, .masthead-meta-right {
+    justify-content: center;
+    text-align: center;
+  }
+  .masthead-title {
+    font-size: 2.6rem;
+  }
+  .lede-grid {
+    grid-template-columns: 1fr;
+  }
+  .lede-headline-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .presets-grid {
+    grid-template-columns: 1fr;
+  }
+  .preset-card {
+    border-right: none;
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .preset-card:last-child {
+    border-bottom: none;
+  }
+  .recipe-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .recipe-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-item:nth-child(2) {
+    border-right: none;
+  }
+  .stat-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-ink);
+  }
+  .url-input-wrapper {
+    flex-direction: column;
+  }
+  .cook-cues-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Print Stylesheet (@media print)
+   -------------------------------------------------------------------------- */
+@media print {
+  .dot-grid-bg,
+  .masthead,
+  .section-nav,
+  .lede-section,
+  .input-section,
+  .recipe-action-bar,
+  .modal-backdrop,
+  .cook-mode-overlay,
+  .toast,
+  .app-footer {
+    display: none !important;
+  }
+
+  body, html {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .recipe-section {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .recipe-masthead, .ingredients-card, .steps-card, .alternatives-card, .pitfalls-card {
+    border: 1px solid #000 !important;
+    page-break-inside: avoid;
+  }
+}
